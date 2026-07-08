@@ -19,6 +19,7 @@ class ApiRepository {
     }
   }
 
+
   //Sent data to server using api
   Future<int> sendData(String body, String title) async {
     final url = Uri.parse('https://jsonplaceholder.typicode.com/posts');
@@ -26,7 +27,13 @@ class ApiRepository {
       final response = await http.post(
         url,
         headers: {'Content-Type': 'application/json; charset=UTF-8'},
-        body: {'body': body, 'title': title, 'userId': 1},
+        body:jsonEncode(
+           {
+          'body': body, 
+          'title': title, 
+          'userId': 1
+          }
+          ),
       );
       print(response.statusCode);
       return response.statusCode;
